@@ -9,15 +9,31 @@
 
 ---
 
+## Project Origin, Current State & Why This Repo Has a Fresh History
+
+> **Note for reviewers and contributors:** `satella-core` was initialized with a clean-room commit history on purpose. It is **not** a brand-new prototype—it is the first public open-source extraction from a larger, actively maintained multi-repository personal-AI engineering system whose host repositories remain **private until each subsystem is ready and audited for public release**.
+
+### Broader System State (Private Host Repositories)
+
+| Aspect | Current Measured State |
+|---|---|
+| **Architecture** | 3 coordinated private host repositories: core runtime & evals (`brain`), desktop/web client & HUD (`chat-client`), and LoRA training/inference pipeline (`training-of-the-brain`) |
+| **Engineering history** | **3,234 commits** (`57` in the last 30 days), **1,748 Python modules**, **64 offline evaluation harnesses** |
+| **Verification** | **11,755 passing automated tests** (`+36,821` subtests), AST-enforced spend/privacy isolation guards, lint & exception-swallow ratchets, and a 29-step offline release gate |
+| **Why private for now** | The host repositories sit alongside personal memory fixtures, local desktop workflows, and private configuration. Flipping them public in-place would risk leaking private git history or personal data. |
+| **Public release strategy** | General-purpose, personal-data-free subsystems are extracted into clean-room MIT repositories (`satella-core` first), verified by automated zero-leak and zero-dependency CI guards (`tests/test_privacy_and_zero_deps.py`), and published incrementally. See [ROADMAP.md](ROADMAP.md) and [ARCHITECTURE.md](ARCHITECTURE.md). |
+
+---
+
 ## Why `satella-core` exists
 
 Most open-source AI agent and companion frameworks tightly couple identity and memory to a single LLM provider, mix deletable user data into model weights, omit CPU-side spend protection, and evaluate changes qualitatively rather than statistically.
 
-`satella-core` extracts the reusable, personal-data-free architectural kernel from the Satella system into a **pure Python 3.11+ standard-library package** (`0` runtime dependencies, `$0` offline verification). Every safety, authority, calibration, and provenance invariant is enforced deterministically **outside any language model**.
+`satella-core` packages the reusable architectural kernel into a **pure Python 3.11+ standard-library library** (`0` runtime dependencies, `$0` offline verification). Every safety, authority, calibration, and provenance invariant is enforced deterministically **outside any language model**.
 
 ---
 
-## Core Modules
+## What Is Published Today (`v0.1.0`)
 
 | Area | Module | What it enforces |
 |---|---|---|
