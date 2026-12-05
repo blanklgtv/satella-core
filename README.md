@@ -17,6 +17,7 @@
 
 | Aspect | Current Measured State |
 |---|---|
+| **Timeline & background** | Actively developed since **April 2026** by a solo independent developer who started programming with AI—evolving over 8 months into a test-driven, literature-grounded engineering system |
 | **Architecture** | 3 coordinated private host repositories: core runtime & evals (`brain`), desktop/web client & HUD (`chat-client`), and LoRA training/inference pipeline (`training-of-the-brain`) |
 | **Engineering history** | **3,234 commits** (`57` in the last 30 days), **1,748 Python modules**, **64 offline evaluation harnesses** |
 | **Verification** | **11,755 passing automated tests** (`+36,821` subtests), AST-enforced spend/privacy isolation guards, lint & exception-swallow ratchets, and a 29-step offline release gate |
